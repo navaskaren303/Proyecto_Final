@@ -1,5 +1,7 @@
 Sistema de Gestión de Inventario en la Zapatería Castillo Blanco en la ciudad de Bucaramanga, 2026.
 
+Nombres de los estudiantes :Karen Sofia Araque Navas y Andrea Lizeth Ruiz Torres
+
 ### Objetivo general
 Desarrollar un sistema web que facilite la gestión del inventario de la empresa Castillo Blanco, 
 ubicada en la ciudad de Bucaramanga, durante el año 2026.
