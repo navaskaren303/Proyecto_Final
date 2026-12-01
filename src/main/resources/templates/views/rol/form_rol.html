@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rol - Zapatería Castillo Blanco</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container pb-5" style="max-width: 560px;">
+    <div class="card card-cb shadow p-4">
+        <h2 class="titulo-cb text-center mb-4"
+            th:text="${rol.idRol > 0} ? 'Editar rol' : 'Nuevo rol'">Rol</h2>
+
+        <div th:if="${errores != null and !#lists.isEmpty(errores)}" class="alert alert-danger py-2">
+            <ul class="mb-0">
+                <li th:each="e : ${errores}" th:text="${e}"></li>
+            </ul>
+        </div>
+        <div th:if="${protegido}" class="alert alert-info py-2">
+            Este rol es del sistema: el control de acceso depende de su nombre, por eso no se puede renombrar.
+        </div>
+
+        <div th:if="${rol.idRol == 0}" class="alert alert-warning py-2">
+            Solo los roles <strong>Administrador</strong> y <strong>Empleado</strong> dan acceso a las funciones del sistema.
+        </div>
+
+        <form th:action="${rol.idRol > 0} ? @{/roles/actualizar} : @{/roles/guardar}" th:object="${rol}" method="post">
+            <input type="hidden" th:field="*{idRol}">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" id="nombre" th:field="*{nombre}" class="form-control" maxlength="50"
+                       th:readonly="${protegido}" required autofocus>
+            </div>
+            <div class="zona-inferior-cb mt-3 px-3 py-2 d-flex justify-content-end gap-2">
+                <a th:href="@{/roles}" class="btn btn-outline-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-cb-gold px-4">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

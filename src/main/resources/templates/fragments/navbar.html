@@ -1,0 +1,73 @@
+<nav th:fragment="navbar"
+     xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+     class="navbar navbar-expand-lg navbar-cb shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/inicio}">
+            <svg width="44" height="30" viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo CB">
+                <path d="M8 54C24 54 44 55 108 55L112 46C92 44 76 36 62 20L52 25C44 33 30 35 16 32L8 54Z"
+                      stroke="#e6c66d" stroke-width="3" fill="#242424"/>
+                <path d="M6 58H114" stroke="#e6c66d" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="16" y="47" fill="#e6c66d" font-family="Arial, sans-serif" font-size="16" font-weight="bold">CB</text>
+            </svg>
+            <span class="brand-title">CASTILLO BLANCO</span>
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSistema"
+                aria-controls="navbarSistema" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSistema">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+
+                <li class="nav-item">
+                    <a class="nav-link active" th:href="@{/inicio}">Inicio</a>
+                </li>
+
+                <li class="nav-item dropdown" sec:authorize="hasRole('ADMINISTRADOR')">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Mantenimiento
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/producto}">Productos</a></li>
+                        <li><a class="dropdown-item" th:href="@{/movimientos}">Movimientos de Inventario</a></li>
+                    </ul>
+                </li>
+
+                <!-- RF09 / RF10: el empleado consulta y busca productos -->
+                <li class="nav-item" sec:authorize="hasRole('EMPLEADO')">
+                    <a class="nav-link" th:href="@{/producto}">Productos</a>
+                </li>
+
+                <li class="nav-item dropdown" sec:authorize="hasRole('ADMINISTRADOR')">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Reportes
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/reportes/existencias}" target="_blank">Reporte de Existencias (PDF)</a></li>
+                        <li><a class="dropdown-item" th:href="@{/reportes/movimientos}" target="_blank">Reporte de Movimientos (PDF)</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown" sec:authorize="hasRole('ADMINISTRADOR')">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Configuración
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/usuarios}">Usuarios</a></li>
+                        <li><a class="dropdown-item" th:href="@{/roles}">Roles</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/cambiar-password}">Contraseña</a>
+                </li>
+            </ul>
+
+            <form th:action="@{/logout}" method="post" class="d-flex">
+                <button type="submit" class="btn btn-outline-warning btn-sm px-3">Salir</button>
+            </form>
+        </div>
+    </div>
+</nav>
